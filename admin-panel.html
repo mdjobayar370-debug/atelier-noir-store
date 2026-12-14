@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NOIR — Standalone Admin Panel</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#0b0c0f; color:#f5f5f7; margin:0; padding:28px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .card { background:#161922; border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:20px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    input, button { font:inherit; border-radius:8px; padding:10px 12px; border:1px solid rgba(255,255,255,0.15); }
+    input { width:100%; box-sizing:border-box; background:#0e1015; color:#fff; margin-bottom:12px; }
+    button { background:#e6b86a; color:#0b0c0f; font-weight:700; cursor:pointer; border:none; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07); gap:10px; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ATELIER NOIR — Standalone Admin Panel</h1>
+    <div id="gate" class="card">
+      <h3>Enter Admin PIN (2233)</h3>
+      <input id="pin" type="password" inputmode="numeric" placeholder="2233" />
+      <button id="unlockBtn" type="button">Unlock Panel</button>
+    </div>
+    <div id="panel" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h3>Add Product</h3>
+          <input id="title" placeholder="Product Title" />
+          <input id="category" placeholder="Category" />
+          <input id="price" type="number" step="0.01" placeholder="Price" />
+          <input id="image" placeholder="Image URL (optional)" />
+          <input id="desc" placeholder="Short Description" />
+          <button id="addProdBtn" type="button">Add & Sync</button>
+        </div>
+        <div class="card">
+          <h3>Bottom Banner Ad</h3>
+          <input id="bHead" placeholder="Banner Headline" />
+          <input id="bSub" placeholder="Banner Subtext" />
+          <input id="bCta" value="Order Now" placeholder="CTA Text" />
+          <button id="addBanBtn" type="button">Save & Sync Banner</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Synced Products</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const KEY = "atelier_noir_store_v1";
+    const PIN = "2233";
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("atelier_noir_sync") : null;
+    let db = JSON.parse(localStorage.getItem(KEY) || "null") || { products: [], banners: [], activeBannerIndex: 0 };
+
+    function sync() {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      if (bc) bc.postMessage({ type: "STATE_UPDATED", payload: db });
+      draw();
+    }
+
+    function draw() {
+      const el = document.getElementById("list");
+      el.innerHTML = (db.products || []).map((p, idx) =>
+        '<div class="row"><div><strong>' + p.title + '</strong> — $' + Number(p.price).toFixed(2) + '</div><button onclick="delP(' + idx + ')">Remove</button></div>'
+      ).join("");
+    }
+
+    window.delP = function(i) {
+      db.products.splice(i, 1);
+      sync();
+    };
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      if (document.getElementById("pin").value === PIN) {
+        document.getElementById("gate").classList.add("hidden");
+        document.getElementById("panel").classList.remove("hidden");
+        draw();
+      } else {
+        alert("Invalid PIN");
+      }
+    });
+
+    document.getElementById("addProdBtn").addEventListener("click", () => {
+      const title = document.getElementById("title").value.trim();
+      const category = document.getElementById("category").value.trim() || "General";
+      const price = parseFloat(document.getElementById("price").value) || 0;
+      const image = document.getElementById("image").value.trim();
+      const desc = document.getElementById("desc").value.trim() || "Studio edition item.";
+      if (!title) return;
+      db.products.unshift({ id: "p_" + Date.now(), title, category, price, image, desc });
+      sync();
+    });
+
+    document.getElementById("addBanBtn").addEventListener("click", () => {
+      const headline = document.getElementById("bHead").value.trim();
+      const subtext = document.getElementById("bSub").value.trim();
+      const cta = document.getElementById("bCta").value.trim() || "Order Now";
+      if (!headline || !subtext) return;
+      db.banners.unshift({ id: "b_" + Date.now(), headline, subtext, cta, image: "" });
+      db.activeBannerIndex = 0;
+      sync();
+    });
+  </script>
+</body>
+</html>

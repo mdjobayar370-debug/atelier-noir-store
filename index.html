@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NOIR — JS Online Storefront & Admin Suite</title>
+  <style>
+    :root {
+      --bg-primary: #0b0c0f;
+      --bg-elevated: #12141a;
+      --bg-card: #161922;
+      --bg-glass: rgba(18, 20, 26, 0.82);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a6b3;
+      --text-muted: #6c7282;
+      --accent: #e6b86a;
+      --accent-hover: #f0c87d;
+      --accent-soft: rgba(230, 184, 106, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --success: #34d399;
+      --danger: #f87171;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(230, 184, 106, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.07), transparent 45%),
+                  var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 110px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #9a6b26);
+      color: #0b0c0f;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #c8943e);
+      color: #0b0c0f;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 24px;
+    }
+
+    .hero-panel {
+      background: linear-gradient(145deg, rgba(22, 25, 34, 0.96), rgba(14, 16, 22, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-size: 14px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      min-width: 120px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 24px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(230, 184, 106, 0.38);
+      box-shadow: var(--shadow-card);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .media-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #0d0f14;
+      overflow: hidden;
+    }
+
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .media-wrap img {
+      transform: scale(1.04);
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 12, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .order-btn {
+      background: var(--accent-soft);
+      border: 1px solid rgba(230, 184, 106, 0.45);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .order-btn:hover {
+      background: var(--accent);
+      color: #0b0c0f;
+    }
+
+    /* Admin Drawer / Section */
+    .admin-section {
+      margin-top: 48px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .panel-card h3 {
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0e1015;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    /* Bottom Banner Ad Bar */
+    .bottom-banner-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(14, 16, 22, 0.92);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(230, 184, 106, 0.28);
+      padding: 10px 0;
+    }
+
+    .banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .banner-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .banner-thumb {
+      width: 58px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .banner-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .banner-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+
+    .banner-text strong {
+      color: var(--text-primary);
+      margin-right: 6px;
+    }
+
+    .banner-text span {
+      color: var(--text-secondary);
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      z-index: 90;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark">AN</div>
+        <div>
+          <div class="brand-title">ATELIER NOIR</div>
+          <div class="brand-sub">Curated Everyday Objects</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="live-pill" title="Real-time BroadcastChannel + Storage Sync">
+          <span class="live-dot"></span>
+          <span>Live Sync Ready</span>
+        </div>
+        <button id="toggleAdminBtn" class="btn btn-primary" type="button">Admin Panel</button>
+        <button id="downloadAdminBtn" class="btn" type="button">Download admin-panel.html</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-panel">
+        <div>
+          <div class="hero-eyebrow">Editorial Storefront & Control Suite</div>
+          <h1>Refined Essentials for Daily Craft</h1>
+          <p>Browse studio-curated products, manage live inventory and bottom promotional banners via PIN-protected Admin controls, and export a standalone <code>admin-panel.html</code> anytime.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statProducts">0</div>
+            <div class="stat-label">Active Products</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statBanners">0</div>
+            <div class="stat-label">Bottom Banners</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="category-tabs" id="categoryTabs"></div>
+      <input id="searchInput" class="search-input" type="search" placeholder="Search products..." />
+    </div>
+
+    <section class="product-grid" id="productGrid"></section>
+
+    <section class="admin-section hidden" id="adminSection">
+      <div class="admin-header">
+        <div>
+          <h2>Admin Control Panel</h2>
+          <p style="font-size:13px; color:var(--text-secondary);">Changes sync immediately across tabs and update the downloadable <code>admin-panel.html</code> bundle.</p>
+        </div>
+        <div class="admin-tabs">
+          <button class="btn btn-ghost" id="lockAdminBtn" type="button">Lock (PIN 2233)</button>
+          <button class="btn" id="resetDemoBtn" type="button">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel-card">
+          <h3>Add New Product</h3>
+          <form id="productForm">
+            <div class="form-group">
+              <label for="prodTitle">Product Title</label>
+              <input id="prodTitle" class="form-control" required placeholder="e.g. Brushed Brass Desk Lamp" />
+            </div>
+            <div class="form-group">
+              <label for="prodCategory">Category</label>
+              <input id="prodCategory" class="form-control" required placeholder="e.g. Lighting" />
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">Price ($)</label>
+              <input id="prodPrice" class="form-control" type="number" step="0.01" min="1" required placeholder="149.00" />
+            </div>
+            <div class="form-group">
+              <label for="prodImage">Photo URL (Automatic Fallback Enabled)</label>
+              <input id="prodImage" class="form-control" placeholder="https://images.unsplash.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="prodDesc">Description</label>
+              <input id="prodDesc" class="form-control" required placeholder="Minimalist weighted base with warm 2700K LED diffuser." />
+            </div>
+            <button class="btn btn-primary" type="submit">Publish Product</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Current Catalog</h3>
+          <div class="item-list" id="adminProductList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="panel-card">
+          <h3>Bottom Banner Ad Builder</h3>
+          <form id="bannerForm">
+            <div class="form-group">
+              <label for="bannerHeadline">Banner Headline</label>
+              <input id="bannerHeadline" class="form-control" required placeholder="Winter Studio Release" />
+            </div>
+            <div class="form-group">
+              <label for="bannerSubtext">Promotional Copy</label>
+              <input id="bannerSubtext" class="form-control" required placeholder="Complimentary express shipping on orders over $150." />
+            </div>
+            <div class="form-group">
+              <label for="bannerCta">CTA Button Label</label>
+              <input id="bannerCta" class="form-control" value="Order Now" />
+            </div>
+            <div class="form-group">
+              <label for="bannerImage">Thumbnail URL (Fallback Supported)</label>
+              <input id="bannerImage" class="form-control" placeholder="https://images.unsplash.com/..." />
+            </div>
+            <button class="btn btn-primary" type="submit">Save Bottom Banner</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Saved Bottom Banners</h3>
+          <div class="item-list" id="adminBannerList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-banner-bar" id="bottomBannerBar">
+    <div class="container banner-inner">
+      <div class="banner-content">
+        <img id="activeBannerImg" class="banner-thumb" alt="Banner Thumbnail" />
+        <span class="banner-badge">Featured</span>
+        <div class="banner-text">
+          <strong id="activeBannerTitle">Season Collection</strong>
+          <span id="activeBannerSub">Explore newly added studio pieces.</span>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-ghost" id="cycleBannerBtn" type="button">Next Ad</button>
+        <button class="btn btn-primary" id="activeBannerCta" type="button">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">Admin Passcode Required</h3>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Enter the 4-digit PIN to unlock store controls.</p>
+      <form id="pinForm">
+        <div class="form-group">
+          <input id="pinInput" class="form-control" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN (2233)" required />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" id="cancelPinBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const STORAGE_KEY = "atelier_noir_store_v1";
+    const AUTH_KEY = "atelier_noir_admin_unlocked_v1";
+    const ADMIN_PIN = "2233";
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("atelier_noir_sync") : null;
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        title: "Chrono Minimal Watch",
+        category: "Accessories",
+        price: 245.00,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+        desc: "Brushed steel case, sapphire crystal glass, and Italian full-grain leather strap."
+      },
+      {
+        id: "p2",
+        title: "Studio Acoustic Headphones",
+        category: "Audio",
+        price: 320.00,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+        desc: "Precision-tuned dynamic drivers with memory-foam ear cushions for long sessions."
+      },
+      {
+        id: "p3",
+        title: "Matte Ceramic Pour-Over Set",
+        category: "Home",
+        price: 88.00,
+        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=80",
+        desc: "Kiln-fired stoneware dripper and carafe crafted for balanced thermal retention."
+      },
+      {
+        id: "p4",
+        title: "Everyday Weekender Duffel",
+        category: "Travel",
+        price: 195.00,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+        desc: "Weather-resistant waxed canvas construction with solid brass hardware."
+      }
+    ];
+
+    const DEFAULT_BANNERS = [
+      {
+        id: "b1",
+        headline: "Autumn Studio Drop",
+        subtext: "Limited-batch hardware, audio, and home objects available now.",
+        cta: "Order Now",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=70"
+      },
+      {
+        id: "b2",
+        headline: "Complimentary Priority Shipping",
+        subtext: "Free tracked delivery on every order above $120.",
+        cta: "Order Now",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=70"
+      }
+    ];
+
+    function makeFallbackSvg(label = "ATELIER NOIR") {
+      const safe = String(label || "ATELIER NOIR").slice(0, 24).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#171a24"/>
+            <stop offset="100%" stop-color="#0d0f14"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <rect x="36" y="36" width="728" height="528" rx="24" fill="none" stroke="#e6b86a" stroke-opacity="0.35" stroke-width="2"/>
+        <text x="400" y="285" text-anchor="middle" fill="#e6b86a" font-family="sans-serif" font-size="24" letter-spacing="6">STUDIO ARCHIVE</text>
+        <text x="400" y="335" text-anchor="middle" fill="#f5f5f7" font-family="sans-serif" font-size="34" font-weight="600">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function applyImageFallback(imgEl, fallbackTitle) {
+      const fallbackSrc = makeFallbackSvg(fallbackTitle);
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled && (!imgEl.complete || imgEl.naturalWidth === 0)) {
+          settled = true;
+          imgEl.src = fallbackSrc;
+        }
+      }, 3500);
+
+      imgEl.addEventListener("load", () => {
+        settled = true;
+        clearTimeout(timer);
+      }, { once: true });
+
+      imgEl.addEventListener("error", () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          imgEl.src = fallbackSrc;
+        }
+      }, { once: true });
+
+      if (!imgEl.src) {
+        imgEl.src = fallbackSrc;
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : [...DEFAULT_PRODUCTS],
+            banners: Array.isArray(parsed.banners) && parsed.banners.length ? parsed.banners : [...DEFAULT_BANNERS],
+            activeBannerIndex: Number.isInteger(parsed.activeBannerIndex) ? parsed.activeBannerIndex : 0
+          };
+        }
+      } catch (e) {}
+      return {
+        products: [...DEFAULT_PRODUCTS],
+        banners: [...DEFAULT_BANNERS],
+        activeBannerIndex: 0
+      };
+    }
+
+    let state = loadState();
+    let selectedCategory = "All";
+    let searchQuery = "";
+
+    function saveState(broadcast = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (broadcast && channel) {
+        channel.postMessage({ type: "STATE_UPDATED", payload: state });
+      }
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function isUnlocked() {
+      return sessionStorage.getItem(AUTH_KEY) === "1";
+    }
+
+    function openAdminFlow() {
+      if (isUnlocked()) {
+        const sec = document.getElementById("adminSection");
+        sec.classList.remove("hidden");
+        sec.scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pinModal").classList.add("open");
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function renderCategories() {
+      const tabsEl = document.getElementById("categoryTabs");
+      const cats = ["All", ...new Set(state.products.map(p => p.category))];
+      if (!cats.includes(selectedCategory)) selectedCategory = "All";
+      tabsEl.innerHTML = cats.map(cat =>
+        `<button type="button" class="tab-btn ${cat === selectedCategory ? "active" : ""}" data-cat="${cat.replace(/"/g, "&quot;")}">${cat}</button>`
+      ).join("");
+
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchesCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchesQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="media-wrap">
+            <img src="${(p.image || "").replace(/"/g, "&quot;")}" alt="${p.title.replace(/"/g, "&quot;")}" data-fallback="${p.title.replace(/"/g, "&quot;")}" />
+            <span class="cat-tag">${p.category}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">$${Number(p.price).toFixed(2)}</span>
+              <button type="button" class="order-btn" data-order="${p.title.replace(/"/g, "&quot;")}">Order Now</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("img").forEach(img => applyImageFallback(img, img.dataset.fallback));
+      grid.querySelectorAll(".order-btn").forEach(btn => {
+        btn.addEventListener("click", () => showToast(`Order started: ${btn.dataset.order}`));
+      });
+    }
+
+    function renderBanner() {
+      const banners = state.banners.length ? state.banners : DEFAULT_BANNERS;
+      const idx = state.activeBannerIndex % banners.length;
+      const active = banners[idx];
+
+      document.getElementById("activeBannerTitle").textContent = active.headline;
+      document.getElementById("activeBannerSub").textContent = active.subtext;
+      document.getElementById("activeBannerCta").textContent = active.cta || "Order Now";
+
+      const img = document.getElementById("activeBannerImg");
+      img.src = active.image || makeFallbackSvg(active.headline);
+      applyImageFallback(img, active.headline);
+    }
+
+    function renderAdminLists() {
+      const prodList = document.getElementById("adminProductList");
+      prodList.innerHTML = state.products.map(p => `
+        <div class="list-row">
+          <div>
+            <strong>${p.title}</strong><br />
+            <span style="color:var(--text-muted); font-size:12px;">${p.category} · $${Number(p.price).toFixed(2)}</span>
+          </div>
+          <button type="button" class="btn btn-danger" data-del-prod="${p.id}">Delete</button>
+        </div>
+      `).join("");
+
+      prodList.querySelectorAll("[data-del-prod]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.products = state.products.filter(x => x.id !== btn.dataset.delProd);
+          saveState();
+          showToast("Product removed");
+        });
+      });
+
+      const banList = document.getElementById("adminBannerList");
+      banList.innerHTML = state.banners.map((b, i) => `
+        <div class="list-row">
+          <div>
+            <strong>${b.headline}</strong> ${i === (state.activeBannerIndex % state.banners.length) ? '<span style="color:var(--accent); font-size:11px;">(Active)</span>' : ''}<br />
+            <span style="color:var(--text-muted); font-size:12px;">${b.subtext}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" data-use-ban="${i}">Use</button>
+            ${state.banners.length > 1 ? `<button type="button" class="btn btn-danger" data-del-ban="${b.id}">Del</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      banList.querySelectorAll("[data-use-ban]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBannerIndex = Number(btn.dataset.useBan);
+          saveState();
+          showToast("Active bottom banner updated");
+        });
+      });
+
+      banList.querySelectorAll("[data-del-ban]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.banners = state.banners.filter(x => x.id !== btn.dataset.delBan);
+          state.activeBannerIndex = 0;
+          saveState();
+          showToast("Banner removed");
+        });
+      });
+    }
+
+    function renderStats() {
+      document.getElementById("statProducts").textContent = state.products.length;
+      document.getElementById("statBanners").textContent = state.banners.length;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCategories();
+      renderProducts();
+      renderBanner();
+      renderAdminLists();
+    }
+
+    function buildStandaloneAdminHtml() {
+      const serialized = JSON.stringify(state).replace(/</g, "\u003c");
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NOIR — Standalone Admin Panel</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#0b0c0f; color:#f5f5f7; margin:0; padding:28px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .card { background:#161922; border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:20px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    input, button { font:inherit; border-radius:8px; padding:10px 12px; border:1px solid rgba(255,255,255,0.15); }
+    input { width:100%; box-sizing:border-box; background:#0e1015; color:#fff; margin-bottom:12px; }
+    button { background:#e6b86a; color:#0b0c0f; font-weight:700; cursor:pointer; border:none; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07); gap:10px; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ATELIER NOIR — Standalone Admin Panel</h1>
+    <div id="gate" class="card">
+      <h3>Enter Admin PIN (2233)</h3>
+      <input id="pin" type="password" inputmode="numeric" placeholder="2233" />
+      <button id="unlockBtn" type="button">Unlock Panel</button>
+    </div>
+    <div id="panel" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h3>Add Product</h3>
+          <input id="title" placeholder="Product Title" />
+          <input id="category" placeholder="Category" />
+          <input id="price" type="number" step="0.01" placeholder="Price" />
+          <input id="image" placeholder="Image URL (optional)" />
+          <input id="desc" placeholder="Short Description" />
+          <button id="addProdBtn" type="button">Add & Sync</button>
+        </div>
+        <div class="card">
+          <h3>Bottom Banner Ad</h3>
+          <input id="bHead" placeholder="Banner Headline" />
+          <input id="bSub" placeholder="Banner Subtext" />
+          <input id="bCta" value="Order Now" placeholder="CTA Text" />
+          <button id="addBanBtn" type="button">Save & Sync Banner</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Synced Products</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const KEY = "${STORAGE_KEY}";
+    const PIN = "${ADMIN_PIN}";
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("atelier_noir_sync") : null;
+    let db = JSON.parse(localStorage.getItem(KEY) || "null") || ${serialized};
+
+    function sync() {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      if (bc) bc.postMessage({ type: "STATE_UPDATED", payload: db });
+      draw();
+    }
+
+    function draw() {
+      const el = document.getElementById("list");
+      el.innerHTML = (db.products || []).map((p, idx) =>
+        '<div class="row"><div><strong>' + p.title + '</strong> — $' + Number(p.price).toFixed(2) + '</div><button onclick="delP(' + idx + ')">Remove</button></div>'
+      ).join("");
+    }
+
+    window.delP = function(i) {
+      db.products.splice(i, 1);
+      sync();
+    };
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      if (document.getElementById("pin").value === PIN) {
+        document.getElementById("gate").classList.add("hidden");
+        document.getElementById("panel").classList.remove("hidden");
+        draw();
+      } else {
+        alert("Invalid PIN");
+      }
+    });
+
+    document.getElementById("addProdBtn").addEventListener("click", () => {
+      const title = document.getElementById("title").value.trim();
+      const category = document.getElementById("category").value.trim() || "General";
+      const price = parseFloat(document.getElementById("price").value) || 0;
+      const image = document.getElementById("image").value.trim();
+      const desc = document.getElementById("desc").value.trim() || "Studio edition item.";
+      if (!title) return;
+      db.products.unshift({ id: "p_" + Date.now(), title, category, price, image, desc });
+      sync();
+    });
+
+    document.getElementById("addBanBtn").addEventListener("click", () => {
+      const headline = document.getElementById("bHead").value.trim();
+      const subtext = document.getElementById("bSub").value.trim();
+      const cta = document.getElementById("bCta").value.trim() || "Order Now";
+      if (!headline || !subtext) return;
+      db.banners.unshift({ id: "b_" + Date.now(), headline, subtext, cta, image: "" });
+      db.activeBannerIndex = 0;
+      sync();
+    });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function downloadStandaloneAdmin() {
+      const html = buildStandaloneAdminHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "admin-panel.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded admin-panel.html");
+    }
+
+    // Event Bindings
+    document.getElementById("toggleAdminBtn").addEventListener("click", openAdminFlow);
+    document.getElementById("downloadAdminBtn").addEventListener("click", downloadStandaloneAdmin);
+
+    document.getElementById("cancelPinBtn").addEventListener("click", () => {
+      document.getElementById("pinModal").classList.remove("open");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("pinModal").classList.remove("open");
+        const sec = document.getElementById("adminSection");
+        sec.classList.remove("hidden");
+        sec.scrollIntoView({ behavior: "smooth" });
+        showToast("Admin unlocked");
+      } else {
+        showToast("Incorrect PIN. Try 2233");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById("adminSection").classList.add("hidden");
+      showToast("Admin locked");
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      state = {
+        products: [...DEFAULT_PRODUCTS],
+        banners: [...DEFAULT_BANNERS],
+        activeBannerIndex: 0
+      };
+      saveState();
+      showToast("Store reset to default catalog");
+    });
+
+    document.getElementById("productForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("prodTitle").value.trim();
+      const category = document.getElementById("prodCategory").value.trim();
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const image = document.getElementById("prodImage").value.trim();
+      const desc = document.getElementById("prodDesc").value.trim();
+      if (!title || !category || isNaN(price) || !desc) return;
+
+      state.products.unshift({
+        id: "p_" + Date.now(),
+        title,
+        category,
+        price,
+        image,
+        desc
+      });
+      e.target.reset();
+      saveState();
+      showToast("Product published live");
+    });
+
+    document.getElementById("bannerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const headline = document.getElementById("bannerHeadline").value.trim();
+      const subtext = document.getElementById("bannerSubtext").value.trim();
+      const cta = document.getElementById("bannerCta").value.trim() || "Order Now";
+      const image = document.getElementById("bannerImage").value.trim();
+      if (!headline || !subtext) return;
+
+      state.banners.unshift({
+        id: "b_" + Date.now(),
+        headline,
+        subtext,
+        cta,
+        image
+      });
+      state.activeBannerIndex = 0;
+      e.target.reset();
+      document.getElementById("bannerCta").value = "Order Now";
+      saveState();
+      showToast("Bottom banner saved");
+    });
+
+    document.getElementById("cycleBannerBtn").addEventListener("click", () => {
+      if (!state.banners.length) return;
+      state.activeBannerIndex = (state.activeBannerIndex + 1) % state.banners.length;
+      saveState(false);
+    });
+
+    document.getElementById("activeBannerCta").addEventListener("click", () => {
+      const banners = state.banners.length ? state.banners : DEFAULT_BANNERS;
+      const active = banners[state.activeBannerIndex % banners.length];
+      showToast(`${active.cta || "Order Now"}: ${active.headline}`);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    window.addEventListener("storage", e => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        renderAll();
+      }
+    });
+
+    if (channel) {
+      channel.onmessage = evt => {
+        if (evt.data && evt.data.type === "STATE_UPDATED" && evt.data.payload) {
+          state = evt.data.payload;
+          renderAll();
+        }
+      };
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
